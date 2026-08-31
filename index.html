@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GATE EE 2027 Test Series | Production Exam Platform</title>
+  <meta name="description" content="Production-Quality GATE 2027 Electrical Engineering Online Test Series. 50 Full-Length Mocks and Sectional Tests.">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+  <header class="app-header" id="appHeader">
+    <div class="header-container">
+      <div class="brand" onclick="navigateTo('home')">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-text">
+          <span class="brand-title">GATE EE 2027</span>
+          <span class="brand-sub">Test Series Platform</span>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" onclick="navigateTo('home')">Home</button>
+        <button class="nav-btn" onclick="navigateTo('full-mocks')">Full Length Mocks</button>
+        <button class="nav-btn" onclick="navigateTo('subject-tests')">Subject Tests</button>
+        <button class="nav-btn" onclick="navigateTo('dashboard')">Performance Dashboard</button>
+      </nav>
+
+      <div class="mobile-menu-toggle" onclick="toggleMobileNav()">☰</div>
+    </div>
+    
+    <div class="mobile-dropdown" id="mobileDropdown">
+      <a onclick="navigateTo('home')">Home</a>
+      <a onclick="navigateTo('full-mocks')">50 Full Mocks</a>
+      <a onclick="navigateTo('subject-tests')">Subject Tests</a>
+      <a onclick="navigateTo('dashboard')">Dashboard</a>
+    </div>
+  </header>
+
+  <main class="main-content" id="mainContent">
+
+    <section id="view-home" class="page-view active">
+      <div class="hero-section">
+        <div class="hero-badge">GATE EE 2027 ASPIRANTS</div>
+        <h1 class="hero-title">GATE EE 2027 Test Series</h1>
+        <p class="hero-subtitle">Practice, Analyse and Improve Your GATE EE Rank with authentic exam simulation, real-time Virtual Calibrations, and detailed analytics.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="navigateTo('full-mocks')">Start Full Length Test</button>
+          <button class="btn btn-secondary" onclick="navigateTo('subject-tests')">Explore Subject Tests</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">50</div>
+          <div class="stat-label">Full Length Mocks (65Q / 180m)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Subject-Wise Sections</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">MCQ • MSQ • NAT</div>
+          <div class="stat-label">Full Pattern Compliance</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">100% Client-Side</div>
+          <div class="stat-label">GitHub Pages Ready</div>
+        </div>
+      </div>
+
+      <div class="section-container">
+        <h2 class="section-title">Why Serious EE Aspirants Choose This Series</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📐</div>
+            <h3>Inline Circuit Schematics</h3>
+            <p>Vector-rendered schematics for Network Theory, Power Systems, Machines, and Analog Electronics that scale crisply on phones & desktops.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⏱️</div>
+            <h3>GATE Exact UI & Timer</h3>
+            <p>Standard color palettes (Not Visited, Answered, Marked for Review), countdown lockouts, and actual negative marking (-1/3, -2/3).</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Granular Error Analysis</h3>
+            <p>Detailed step-by-step LaTeX formulas, subject-by-subject accuracy radar, and persistent LocalStorage history.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-full-mocks" class="page-view">
+      <div class="page-header">
+        <h2>50 GATE EE Full Length Mock Tests</h2>
+        <p>65 Questions • 100 Marks • 180 Minutes • General Aptitude + Engg Math + EE Core</p>
+      </div>
+      <div class="cards-grid" id="fltGridContainer">
+        </div>
+    </section>
+
+    <section id="view-subject-tests" class="page-view">
+      <div class="page-header">
+        <h2>Subject-Wise Test Series</h2>
+        <p>Target specific weak areas with 25-question sectional tests across all 12 disciplines.</p>
+      </div>
+      <div class="subject-selector-tabs" id="subjectTabContainer">
+        </div>
+      <div class="cards-grid" id="subjectTestsContainer">
+        </div>
+    </section>
+
+    <section id="view-dashboard" class="page-view">
+      <div class="page-header">
+        <h2>Student Performance Dashboard</h2>
+        <p>Track historical tests, rank projection, and subject-wise accuracy.</p>
+      </div>
+
+      <div class="dashboard-stats-grid">
+        <div class="dash-card">
+          <span class="dash-num" id="dashTotalAttempts">0</span>
+          <span class="dash-label">Tests Attempted</span>
+        </div>
+        <div class="dash-card">
+          <span class="dash-num" id="dashAvgScore">0.0</span>
+          <span class="dash-label">Average Score (Marks)</span>
+        </div>
+        <div class="dash-card">
+          <span class="dash-num" id="dashBestScore">0.0</span>
+          <span class="dash-label">Best Score</span>
+        </div>
+        <div class="dash-card">
+          <span class="dash-num" id="dashAvgAccuracy">0%</span>
+          <span class="dash-label">Overall Accuracy</span>
+        </div>
+      </div>
+
+      <div class="dashboard-layout">
+        <div class="dash-main-pane">
+          <h3 class="pane-title">Recent Test Attempts</h3>
+          <div class="table-responsive">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Test Name</th>
+                  <th>Date</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dash-side-pane">
+          <h3 class="pane-title">Subject Mastery Breakdown</h3>
+          <div class="subject-bars" id="subjectAccuracyBars">
+            </div>
+          <button class="btn btn-outline" style="margin-top: 1.5rem; width: 100%;" onclick="clearAttemptHistory()">Clear Test History</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-exam" class="page-view exam-mode-view">
+      <div class="exam-top-bar">
+        <div class="exam-title-box">
+          <span class="exam-test-name" id="examTestTitle">GATE EE Test</span>
+          <span class="badge" id="examSubjectBadge">Subject</span>
+        </div>
+        <div class="exam-timer-box" id="timerContainer">
+          <span class="timer-label">Time Remaining:</span>
+          <span class="timer-digits" id="examTimerDisplay">03:00:00</span>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <div class="exam-question-area">
+          <div class="q-header-meta">
+            <span class="q-number" id="currentQNumberDisplay">Question 1</span>
+            <div class="q-meta-tags">
+              <span class="tag-type" id="qTypeBadge">MCQ</span>
+              <span class="tag-marks" id="qMarksBadge">Mark: +2 | Negative: -0.66</span>
+            </div>
+          </div>
+
+          <div class="q-body-content">
+            <div class="q-diagram-wrap" id="qDiagramContainer"></div>
+            <div class="q-text" id="qTextDisplay">Question text will load here...</div>
+            <div class="q-inputs-container" id="qInputsContainer">
+              </div>
+          </div>
+
+          <div class="exam-actions-footer">
+            <div class="left-actions">
+              <button class="btn-exam btn-mark" onclick="markForReviewAndNext()">Mark for Review & Next</button>
+              <button class="btn-exam btn-clear" onclick="clearCurrentResponse()">Clear Response</button>
+            </div>
+            <div class="right-actions">
+              <button class="btn-exam btn-prev" onclick="goToPrevQuestion()">Previous</button>
+              <button class="btn-exam btn-save" onclick="saveAndNextQuestion()">Save & Next</button>
+              <button class="btn-exam btn-submit" onclick="confirmSubmitTest()">Submit Test</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-palette-sidebar">
+          <div class="candidate-info">
+            <div class="avatar">EE</div>
+            <div>
+              <div class="c-name">GATE EE Candidate</div>
+              <div class="c-roll">EE-2027-LIVE</div>
+            </div>
+          </div>
+
+          <div class="palette-legend">
+            <div class="leg-item"><span class="leg-box status-answered"></span> Answered</div>
+            <div class="leg-item"><span class="leg-box status-not-answered"></span> Not Answered</div>
+            <div class="leg-item"><span class="leg-box status-not-visited"></span> Not Visited</div>
+            <div class="leg-item"><span class="leg-box status-marked"></span> Marked for Review</div>
+            <div class="leg-item"><span class="leg-box status-answered-marked"></span> Ans & Marked</div>
+          </div>
+
+          <div class="palette-grid-header">Question Palette</div>
+          <div class="palette-grid" id="questionPaletteGrid">
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-result" class="page-view">
+      <div class="result-summary-card">
+        <h2 class="result-title">Test Performance Summary</h2>
+        <div class="result-score-banner">
+          <div class="score-box">
+            <span class="score-large" id="resultTotalScore">0.00</span>
+            <span class="score-max" id="resultMaxMarks">/ 100</span>
+          </div>
+          <div class="score-summary-text" id="resultFeedback">Analysis calculation...</div>
+        </div>
+
+        <div class="result-metrics-grid">
+          <div class="metric-item">
+            <span class="m-val" id="resCorrectCount">0</span>
+            <span class="m-lbl">Correct</span>
+          </div>
+          <div class="metric-item">
+            <span class="m-val text-danger" id="resWrongCount">0</span>
+            <span class="m-lbl">Incorrect</span>
+          </div>
+          <div class="metric-item">
+            <span class="m-val text-muted" id="resUnattemptedCount">0</span>
+            <span class="m-lbl">Unattempted</span>
+          </div>
+          <div class="metric-item">
+            <span class="m-val" id="resAccuracy">0%</span>
+            <span class="m-lbl">Accuracy</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="toggleReviewSection()">Review All Solutions</button>
+          <button class="btn btn-secondary" onclick="navigateTo('dashboard')">Go to Dashboard</button>
+        </div>
+      </div>
+
+      <div class="solutions-review-container" id="solutionsReviewContainer">
+        <h3 class="pane-title" style="margin-bottom: 1rem;">Detailed Step-by-Step Question Review</h3>
+        <div id="solutionsList">
+          </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="appToast">Notification message</div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+  </html>
+
